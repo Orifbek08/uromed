@@ -86,28 +86,27 @@
 <main id="main">
 
 <section class="hero">
-  <div class="wrap hero__in">
-    <div class="hero__text">
-      <p class="pill"><span class="pill__dot"></span>{{ t.hero_label }}</p>
-      <h1>{{ t.hero_title }}</h1>
-      <p class="hero__lead">{{ t.hero_text }}</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary" href="#book">{{ t.cta_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn--outline" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.cta_wa }}</a>
+  <div class="wrap">
+    <div class="hero__media">
+      <picture><source srcset="{{ root }}assets/img/hero-wide.webp" type="image/webp"><img src="{{ root }}assets/img/hero-wide.jpg" width="1344" height="756" alt="{{ head.name }}" fetchpriority="high"></picture>
+      <div class="hero__content">
+        <p class="pill"><span class="pill__dot"></span>{{ t.hero_label }}</p>
+        <h1>{{ t.hero_title }}</h1>
+        <p class="hero__lead">{{ t.hero_text }}</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#book">{{ t.cta_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.cta_wa }}</a>
+        </div>
       </div>
-      <ul class="trust">
-        {% for a, b in t.trust %}<li><svg class="ic"><use href="#i-shield"/></svg><span><strong>{{ a }}</strong>{{ b }}</span></li>{% endfor %}
-      </ul>
-    </div>
-    <figure class="hero__photo">
-      <picture><source srcset="{{ root }}assets/img/hero-orozaliev.webp" type="image/webp"><img src="{{ root }}assets/img/hero-orozaliev.jpg" width="800" height="1000" alt="{{ head.name }}" fetchpriority="high"></picture>
-      <figcaption class="hero__card">
+      <div class="hero__card">
         <svg class="hero__pulse" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 14h38l4 6 7-18 6 15 4-6 3 3h58"/></svg>
         <strong>{{ head.name }}</strong>
         <span>{{ t.hero_badge_text }}</span>
-        <em>{{ t.hero_card }}</em>
-      </figcaption>
-    </figure>
+      </div>
+    </div>
+    <ul class="trust">
+      {% for a, b in t.trust %}<li><svg class="ic"><use href="#i-shield"/></svg><span><strong>{{ a }}</strong>{{ b }}</span></li>{% endfor %}
+    </ul>
   </div>
 </section>
 
