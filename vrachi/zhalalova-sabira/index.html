@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://uromed-kg.com/vrachi/zhalalova-sabira/#page", "url": "https://uromed-kg.com/vrachi/zhalalova-sabira/", "name": "Жалалова Сабира Сиражидиновна — терапевт | Кызыл-Кыя, клиника «УроМед»", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "mainEntity": {"@id": "https://uromed-kg.com/vrachi/zhalalova-sabira/#person"}, "dateModified": "2026-12-14"}, {"@type": "Person", "@id": "https://uromed-kg.com/vrachi/zhalalova-sabira/#person", "name": "Жалалова Сабира Сиражидиновна", "jobTitle": "Терапевт", "image": "https://uromed-kg.com/assets/img/doctors/zhalalova.jpg", "url": "https://uromed-kg.com/vrachi/zhalalova-sabira/", "worksFor": {"@id": "https://uromed-kg.com/#clinic"}, "knowsAbout": ["Повышенное давление", "Простуда, ОРВИ, кашель", "Слабость и быстрая утомляемость", "Осмотр перед операцией", "Плановый осмотр, анализы и ЭКГ"], "knowsLanguage": ["ru", "ky", "uz"]}, {"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uromed-kg.com/"}, {"@type": "ListItem", "position": 2, "name": "Врачи", "item": "https://uromed-kg.com/vrachi/"}, {"@type": "ListItem", "position": 3, "name": "Жалалова Сабира Сиражидиновна", "item": "https://uromed-kg.com/vrachi/zhalalova-sabira/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как записаться к Жалаловой С. С.?", "acceptedAnswer": {"@type": "Answer", "text": "Оставьте заявку в форме на этой странице или напишите в WhatsApp +996 506 733 506. Администратор перезвонит и подберёт удобное время."}}, {"@type": "Question", "name": "Где принимает врач?", "acceptedAnswer": {"@type": "Answer", "text": "В клинике «УроМед»: Баткенская область, г. Кызыл-Кыя, ул. Маяковского, 9. Понедельник — суббота, 09:30–18:00."}}, {"@type": "Question", "name": "Сколько стоит консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Консультация врача-специалиста — от 1 600 сом. Стоимость обследований и лечения врач назовёт после осмотра."}}]}]}</script>
 </head>
 <body>
@@ -204,8 +204,8 @@
 
 <section class="section" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="../../api/lead.php"
-      data-endpoint="../../api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -293,6 +293,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="../../assets/main.js?v=202612141324" defer></script>
+<script src="../../assets/main.js?v=202612141601" defer></script>
 </body>
 </html>

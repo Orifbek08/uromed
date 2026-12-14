@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "@id": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/#page", "url": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/", "name": "Орозалиев Касымбек Шамшидинович — уролог, руководитель клиники «УроМед» | Кызыл-Кыя", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "mainEntity": {"@id": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/#person"}, "dateModified": "2026-12-14"}, {"@type": "Person", "@id": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/#person", "name": "Орозалиев Касымбек Шамшидинович", "jobTitle": "Руководитель клиники, уролог высшей категории, кандидат медицинских наук", "image": "https://uromed-kg.com/assets/img/doctors/orozaliev.jpg", "url": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/", "worksFor": {"@id": "https://uromed-kg.com/#clinic"}, "knowsAbout": ["Камни в почках и мочеточниках", "Аденома простаты", "Простатит", "Киста почки", "Цистит и инфекции мочевых путей", "Кровь в моче", "Стриктура уретры", "Варикоцеле и гидроцеле"], "knowsLanguage": ["ru", "ky", "uz"], "alumniOf": {"@type": "CollegeOrUniversity", "name": "Ошский государственный университет"}, "hasCredential": [{"@type": "EducationalOccupationalCredential", "name": "Эндоурология, Андижан, 2021–2022", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Лазерная эндоурология, Казань, 2020", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Повышение квалификации «Урология», Казань, 2018", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Конференция по урологии «АСПЕКТ», Казань, 2018", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Оперативная урология, Бишкек, 2012", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Семинар Университета Магдебурга, 2012", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Анестезиология и реаниматология, 2008", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Сертификат «Врач-уролог», 2007", "credentialCategory": "certificate"}, {"@type": "EducationalOccupationalCredential", "name": "Диплом с отличием, ОшГУ, 2005", "credentialCategory": "certificate"}]}, {"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uromed-kg.com/"}, {"@type": "ListItem", "position": 2, "name": "Врачи", "item": "https://uromed-kg.com/vrachi/"}, {"@type": "ListItem", "position": 3, "name": "Орозалиев Касымбек Шамшидинович", "item": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Как записаться к Орозалиеву К. Ш.?", "acceptedAnswer": {"@type": "Answer", "text": "Оставьте заявку в форме на этой странице или напишите в WhatsApp +996 506 733 506. Администратор перезвонит и подберёт удобное время."}}, {"@type": "Question", "name": "Где принимает врач?", "acceptedAnswer": {"@type": "Answer", "text": "В клинике «УроМед»: Баткенская область, г. Кызыл-Кыя, ул. Маяковского, 9. Понедельник — суббота, 09:30–18:00."}}, {"@type": "Question", "name": "Сколько стоит консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Консультация врача-специалиста — от 1 600 сом. Стоимость обследований и лечения врач назовёт после осмотра."}}]}]}</script>
 </head>
 <body>
@@ -295,8 +295,8 @@
 
 <section class="section" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="../../api/lead.php"
-      data-endpoint="../../api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -384,6 +384,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="../../assets/main.js?v=202612141324" defer></script>
+<script src="../../assets/main.js?v=202612141601" defer></script>
 </body>
 </html>

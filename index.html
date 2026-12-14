@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}, "legalName": "ОсОО «Медицинский центр УРОМЕД»", "description": "Клиника «УроМед» в Кызыл-Кые: уролог высшей категории, лазерное дробление камней, лечение аденомы простаты (HoLEP, ТУР), хирургия, ЛОР, УЗИ, стационар на 28 мест. Запись онлайн.", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:30", "closes": "18:00"}], "medicalSpecialty": ["Urologic", "Surgical", "Otolaryngologic", "Neurologic", "Pediatric", "PrimaryCare", "Radiography", "Gastroenterologic"], "isAcceptingNewPatients": true, "currenciesAccepted": "KGS", "priceRange": "200–60 000 KGS", "areaServed": [{"@type": "City", "name": "Кызыл-Кыя"}, {"@type": "AdministrativeArea", "name": "Баткенская область"}], "sameAs": ["https://www.instagram.com/uromed_clinic.kg/"], "hasMap": "https://maps.app.goo.gl/ySwsDkXxuMMzhgEP9", "employee": [{"@id": "https://uromed-kg.com/vrachi/orozaliev-kasymbek/#person"}, {"@id": "https://uromed-kg.com/vrachi/mamatov-nurbek/#person"}, {"@id": "https://uromed-kg.com/vrachi/azizov-shokhrukh/#person"}, {"@id": "https://uromed-kg.com/vrachi/ergeshov-kutpidin/#person"}, {"@id": "https://uromed-kg.com/vrachi/sattarova-munira/#person"}, {"@id": "https://uromed-kg.com/vrachi/makhmudova-elmirakhon/#person"}, {"@id": "https://uromed-kg.com/vrachi/zhalalova-sabira/#person"}, {"@id": "https://uromed-kg.com/vrachi/belekov-azizbek/#person"}, {"@id": "https://uromed-kg.com/vrachi/karaibragimov-izmir/#person"}], "availableService": [{"@type": "MedicalProcedure", "name": "Лазерное дробление камней", "url": "https://uromed-kg.com/uslugi/lazernoe-droblenie-kamnej/"}, {"@type": "MedicalProcedure", "name": "Лечение аденомы простаты", "url": "https://uromed-kg.com/uslugi/adenoma-prostaty/"}, {"@type": "MedicalProcedure", "name": "Консультация уролога", "url": "https://uromed-kg.com/uslugi/urolog/"}, {"@type": "MedicalProcedure", "name": "Хирургия", "url": "https://uromed-kg.com/uslugi/khirurgiya/"}, {"@type": "MedicalProcedure", "name": "ЛОР-врач", "url": "https://uromed-kg.com/uslugi/lor/"}, {"@type": "MedicalProcedure", "name": "УЗИ и эндоскопия", "url": "https://uromed-kg.com/uslugi/uzi-i-gastroskopiya/"}]}, {"@type": "WebSite", "@id": "https://uromed-kg.com/#website", "url": "https://uromed-kg.com/", "name": "УроМед", "inLanguage": ["ru", "ky", "uz-Cyrl"], "publisher": {"@id": "https://uromed-kg.com/#clinic"}}, {"@type": "WebPage", "@id": "https://uromed-kg.com/#page", "url": "https://uromed-kg.com/", "name": "Клиника «УроМед» — урология и лазерная хирургия в Кызыл-Кые", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "about": {"@id": "https://uromed-kg.com/#clinic"}, "dateModified": "2026-12-14"}]}</script>
 </head>
 <body>
@@ -507,8 +507,8 @@
 
 <section class="section" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="/api/lead.php"
-      data-endpoint="api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -612,6 +612,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="assets/main.js?v=202612141324" defer></script>
+<script src="assets/main.js?v=202612141601" defer></script>
 </body>
 </html>

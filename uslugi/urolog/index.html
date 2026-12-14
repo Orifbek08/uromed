@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalWebPage", "@id": "https://uromed-kg.com/uslugi/urolog/#page", "url": "https://uromed-kg.com/uslugi/urolog/", "name": "Уролог в Кызыл-Кые — консультация, УЗИ, цистоскопия | УроМед", "description": "Приём уролога в Кызыл-Кые: простатит, цистит, камни, кисты почек, аденома простаты, мужское здоровье. УЗИ, анализы и цистоскопия в одной клинике. Консультация от 1 600 сом.", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "about": {"@type": "MedicalCondition", "name": "Урологические заболевания"}, "audience": "https://schema.org/Patient", "publisher": {"@id": "https://uromed-kg.com/#clinic"}, "dateModified": "2026-12-14"}, {"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uromed-kg.com/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://uromed-kg.com/uslugi/"}, {"@type": "ListItem", "position": 3, "name": "Консультация уролога", "item": "https://uromed-kg.com/uslugi/urolog/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Нужно ли направление к урологу?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, записаться можно напрямую — через форму на сайте или в WhatsApp."}}, {"@type": "Question", "name": "Принимает ли уролог женщин?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Уролог лечит заболевания почек и мочевого пузыря у мужчин и женщин — например, цистит и мочекаменную болезнь."}}, {"@type": "Question", "name": "Сколько стоит консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Консультация врача-специалиста — от 1 600 сом. Стоимость обследования зависит от назначений врача."}}]}]}</script>
 </head>
 <body>
@@ -213,8 +213,8 @@
 
 <section class="section section--soft" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="../../api/lead.php"
-      data-endpoint="../../api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -302,6 +302,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="../../assets/main.js?v=202612141324" defer></script>
+<script src="../../assets/main.js?v=202612141601" defer></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalWebPage", "@id": "https://uromed-kg.com/uslugi/lor/#page", "url": "https://uromed-kg.com/uslugi/lor/", "name": "ЛОР-врач в Кызыл-Кые: септопластика, синусит, аденоиды | УроМед", "description": "Приём ЛОР-врача в Кызыл-Кые: заложенность носа, искривление носовой перегородки, хронический тонзиллит, аденоиды, синусит. Эндоскопия ЛОР-органов, септопластика, FESS.", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "about": {"@type": "MedicalCondition", "name": "Заболевания носа, горла и ушей"}, "audience": "https://schema.org/Patient", "publisher": {"@id": "https://uromed-kg.com/#clinic"}, "dateModified": "2026-12-14"}, {"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uromed-kg.com/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://uromed-kg.com/uslugi/"}, {"@type": "ListItem", "position": 3, "name": "ЛОР-врач", "item": "https://uromed-kg.com/uslugi/lor/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит септопластика?", "acceptedAnswer": {"@type": "Answer", "text": "Септопластика — от 25 000 сом. Точную стоимость врач назовёт после осмотра."}}, {"@type": "Question", "name": "Остаются ли следы после септопластики?", "acceptedAnswer": {"@type": "Answer", "text": "Нет, операцию проводят через носовые ходы, разрезов на лице нет."}}, {"@type": "Question", "name": "Когда показать ребёнка ЛОР-врачу из-за аденоидов?", "acceptedAnswer": {"@type": "Answer", "text": "Если ребёнок постоянно дышит ртом, храпит во сне или часто болеет отитами. Нужно ли удалять аденоиды, решает врач после осмотра."}}]}]}</script>
 </head>
 <body>
@@ -190,8 +190,8 @@
 
 <section class="section section--soft" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="../../api/lead.php"
-      data-endpoint="../../api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -279,6 +279,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="../../assets/main.js?v=202612141324" defer></script>
+<script src="../../assets/main.js?v=202612141601" defer></script>
 </body>
 </html>

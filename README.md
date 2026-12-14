@@ -2,7 +2,7 @@
 
 Қизил-Қия (Кызыл-Кыя), Маяковский кўчаси, 9 манзилидаги «УроМед» клиникасининг сайти. Асосий йўналиши урология ва лазер операциялари, шунингдек хирургия, ЛОР, УЗИ, неврология, терапия ва педиатрия.
 
-Саҳифалар статик HTML. Ёзилиш формаси учун битта PHP файл бор (`api/lead.php`), у заявкани Bitrix24 га юборади. Шунинг учун хостинг PHP'ни қўллаши керак (cPanel, ahost ва шунга ўхшашлар).
+Саҳифалар статик HTML, сайт Netlify'да (`uromed12`, GitHub'дан автоматик). Ёзилиш формаси Netlify Function орқали (`netlify/functions/lead.mts`) заявкани Bitrix24 га юборади.
 
 ## Саҳифалар (3 тилда: рус `/`, қирғиз `/ky/`, ўзбек `/uz/`)
 
@@ -21,9 +21,8 @@
 ```
 index.html, ky/, uz/, vrachi/, uslugi/, 404.html — тайёр саҳифалар (build.py ясайди, қўлда тузатманг)
 sitemap.xml, robots.txt        — SEO (build.py ясайди)
-.htaccess                      — https, www → асосий домен, кэш, 404, ички файлларни ёпиш
-api/lead.php                   — форма → Bitrix24
-api/config.example.php         — созламалар намунаси (асл config.php git'да йўқ — махфий)
+netlify.toml                   — Netlify: фақат сайт файлларини dist/ га чиқаради, функциялар, сарлавҳалар
+netlify/functions/lead.mts     — форма → Bitrix24 (/api/lead)
 assets/styles.css, main.js     — дизайн, меню, форма, сертификатлар
 assets/img/                    — логотип, шифокорлар, сертификатлар, og-image, favicon
 tools/content.py               — умумий матнлар (3 тил), нархлар, шифокорлар рўйхати
@@ -41,19 +40,22 @@ tools/build.py                 — барча саҳифаларни ясайд�
 
 ## Ёзилиш формаси → Bitrix24
 
-- Форма `api/lead.php` га юборилади, у Bitrix24 REST орқали:
+- Форма `POST /api/lead` га юборилади (`netlify/functions/lead.mts`). Функция Bitrix24 REST орқали:
   1. телефон бўйича мавжуд контактни қидиради (`crm.duplicate.findbycomm`), топилмаса янгисини яратади;
-  2. **сделка** яратади: воронка `category/0` (асосий), манба `WEBFORM` («CRM-форма»), масъул — админ (ID 1).
-  3. Изоҳга исм, телефон, йўналиш, шифокор, саҳифа, тил ёзилади; UTM белгилари ўз майдонларига тушади.
-- Созламалар `api/config.php` да (ёки хавфсизроқ: сайт папкасидан бир поғона юқорида `uromed-config.php`). Намуна — `api/config.example.php`. Лид кўринишида керак бўлса: `'entity' => 'lead'`.
+  2. **сделка** яратади: воронка `category/0` (асосий), манба `WEBFORM` («CRM-форма»), масъул — админ (ID 1);
+  3. изоҳга исм, телефон, йўналиш, шифокор, саҳифа, тил ёзилади; UTM белгилари ўз майдонларига тушади.
+- Webhook git'да йўқ: Netlify → Project configuration → Environment variables → `BITRIX_WEBHOOK`.
+  Қўшимча (ихтиёрий): `BITRIX_ENTITY` (`deal` / `lead`), `BITRIX_CATEGORY_ID`, `BITRIX_STAGE_ID`, `BITRIX_SOURCE_ID`, `BITRIX_ASSIGNED_BY_ID`. Ўзгартирилгач — Deploys → Trigger deploy.
 - Спамдан ҳимоя: яширин майдон, 2 сониядан тез юборилган форма, бошқа сайтдан келган сўров, бир IP дан 10 дақиқада 5 тадан ортиқ заявка.
-- Bitrix24 жавоб бермаса: заявка `api/data/failed-leads.php` га ёзилади (браузерда очилмайди), сайтда эса «WhatsApp орқали юбориш» тугмаси тайёр хабар билан чиқади.
+- Bitrix24 жавоб бермаса: сайтда «WhatsApp орқали юбориш» тугмаси тайёр хабар билан чиқади, заявка эса Netlify → Logs → Functions → `lead` да `LEAD NOT SENT` қатори билан қолади.
 
-## Хостингга жойлаш
+## Домен (uromed-kg.com, ahost.uz)
 
-1. Сайт файлларини (`tools/` ва `README.md` дан ташқари) `public_html` га юкланг.
-2. `api/config.php` ни юкланг (ёки `uromed-config.php` номи билан `public_html` дан юқорига).
-3. Доменга SSL (Let's Encrypt / AutoSSL) ёқинг — `.htaccess` ҳаммани https га ўтказади.
+1. Netlify → `uromed12` → Domain management → Add a domain → `uromed-kg.com` (www ҳам қўшилади).
+2. ahost → Мои домены → uromed-kg.com → DNS-хостинг:
+   - `A`, хост `@`, қиймат `75.2.60.5`
+   - `CNAME`, хост `www`, қиймат `uromed12.netlify.app`
+3. DNS тарқалгач (бир неча дақиқадан 24 соатгача) Netlify SSL сертификатни ўзи беради, www → асосий доменга ўзи йўналтиради.
 4. Google Search Console: `uromed-kg.com` ни қўшинг, тасдиқлаш кодини `tools/templates/base.html` даги `google-site-verification` изоҳига қўйиб, саҳифаларни қайта ясанг; `https://uromed-kg.com/sitemap.xml` ни юборинг.
 
 ## SEO

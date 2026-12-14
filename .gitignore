@@ -2,7 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# Bitrix24 webhook — махфий
-api/config.php
-api/data/
 tools/__pycache__/
+dist/

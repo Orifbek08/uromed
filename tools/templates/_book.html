@@ -1,7 +1,7 @@
 <section class="section{% if book_soft %} section--soft{% endif %}" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="{{ root or '/' }}api/lead.php"
-      data-endpoint="{{ root }}api/lead.php" data-wa="{{ c.WHATSAPP }}" data-msg="{{ t.wa_msg }}" data-error="{{ t.f_error }}"
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="{{ c.WHATSAPP }}" data-msg="{{ t.wa_msg }}" data-error="{{ t.f_error }}"
       data-sending="{{ t.f_sending }}" data-doctor-label="{{ t.f_doctor }}" data-doctor="{{ form_doctor or '' }}" data-service="{{ form_service or '' }}">
       <h2 id="book-h" class="h2">{{ form_title or t.book_title }}</h2>
       <div class="form__fields">

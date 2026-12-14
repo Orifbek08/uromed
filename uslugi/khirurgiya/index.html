@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/lora-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/styles.css?v=202612141324">
+<link rel="stylesheet" href="../../assets/styles.css?v=202612141601">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "MedicalWebPage", "@id": "https://uromed-kg.com/uslugi/khirurgiya/#page", "url": "https://uromed-kg.com/uslugi/khirurgiya/", "name": "Хирург в Кызыл-Кые: лапароскопия, варикоцеле, гидроцеле | УроМед", "description": "Хирургия в клинике «УроМед», Кызыл-Кыя: лапароскопическое удаление желчного пузыря, операции при варикоцеле и гидроцеле, пластика уретры, циркумцизия. Стационар на 28 мест.", "inLanguage": "ru", "isPartOf": {"@id": "https://uromed-kg.com/#website"}, "about": {"@type": "MedicalCondition", "name": "Желчнокаменная болезнь, варикоцеле, гидроцеле"}, "audience": "https://schema.org/Patient", "publisher": {"@id": "https://uromed-kg.com/#clinic"}, "dateModified": "2026-12-14"}, {"@type": "MedicalClinic", "@id": "https://uromed-kg.com/#clinic", "name": "УроМед", "alternateName": ["UroMed", "Клиника «УроМед»", "Медицинский центр УРОМЕД"], "url": "https://uromed-kg.com/", "telephone": "+996506733506", "image": "https://uromed-kg.com/assets/img/og-image.jpg", "logo": "https://uromed-kg.com/assets/img/logo-720.png", "address": {"@type": "PostalAddress", "streetAddress": "ул. Маяковского, 9", "addressLocality": "Кызыл-Кыя", "addressRegion": "Баткенская область", "addressCountry": "KG"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://uromed-kg.com/"}, {"@type": "ListItem", "position": 2, "name": "Услуги", "item": "https://uromed-kg.com/uslugi/"}, {"@type": "ListItem", "position": 3, "name": "Хирургия", "item": "https://uromed-kg.com/uslugi/khirurgiya/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Сколько стоит удаление желчного пузыря?", "acceptedAnswer": {"@type": "Answer", "text": "Лапароскопическое удаление желчного пузыря — от 25 000 сом. Точную стоимость хирург назовёт после осмотра."}}, {"@type": "Question", "name": "Сколько стоит операция при варикоцеле?", "acceptedAnswer": {"@type": "Answer", "text": "Варикоцелэктомия с одной стороны — от 10 000 сом."}}, {"@type": "Question", "name": "Сколько дней нужно провести в стационаре?", "acceptedAnswer": {"@type": "Answer", "text": "Срок зависит от операции и самочувствия, его назовёт хирург. В стационаре — трёхразовое питание и наблюдение врачей."}}]}]}</script>
 </head>
 <body>
@@ -218,8 +218,8 @@
 
 <section class="section section--soft" id="book" aria-labelledby="book-h">
   <div class="wrap book">
-    <form class="form" id="book-form" novalidate method="post" action="../../api/lead.php"
-      data-endpoint="../../api/lead.php" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
+    <form class="form" id="book-form" novalidate method="post" action="/api/lead"
+      data-endpoint="/api/lead" data-wa="996506733506" data-msg="Здравствуйте! Хочу записаться на приём.
 Имя: {name}
 Телефон: {phone}
 Направление: {dir}" data-error="Укажите имя и телефон."
@@ -307,6 +307,6 @@
   <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="Вперёд"><svg class="ic"><use href="#i-arrow"/></svg></button>
 </dialog>
 
-<script src="../../assets/main.js?v=202612141324" defer></script>
+<script src="../../assets/main.js?v=202612141601" defer></script>
 </body>
 </html>
