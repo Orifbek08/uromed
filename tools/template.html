@@ -189,6 +189,28 @@
       </ol>
     </div>
   </div>
+  <div class="wrap certs">
+    <div class="certs__head">
+      <div>
+        <h3 class="certs__title">{{ t.certs_title }}</h3>
+        <p>{{ t.certs_text }}</p>
+      </div>
+      <div class="certs__nav">
+        <button class="certs__btn" type="button" data-dir="-1" aria-label="{{ t.lb_prev }}"><svg class="ic ic--flip"><use href="#i-arrow"/></svg></button>
+        <button class="certs__btn" type="button" data-dir="1" aria-label="{{ t.lb_next }}"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <ul class="certs__list" id="certs-list">
+      {% for id, cap in c.CERTS %}
+      <li>
+        <a class="cert" href="{{ root }}assets/img/certs/{{ id }}.jpg" data-lightbox="certs" data-caption="{{ cap[lang] }}">
+          <span class="cert__img"><picture><source srcset="{{ root }}assets/img/certs/{{ id }}-thumb.webp" type="image/webp"><img src="{{ root }}assets/img/certs/{{ id }}-thumb.jpg" alt="{{ cap[lang] }}" loading="lazy"></picture></span>
+          <span class="cert__cap">{{ cap[lang] }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
 </section>
 
 <section class="section section--soft" id="doctors" aria-labelledby="doctors-h">
@@ -295,11 +317,15 @@
 <section class="license-band" aria-labelledby="license-h">
   <div class="wrap license">
     <svg class="ic"><use href="#i-shield"/></svg>
-    <div>
+    <div class="license__text">
       <h2 id="license-h">{{ t.license_title }}</h2>
       <p>{{ t.license_text }}</p>
       <p class="small">{{ t.license_dirs }}</p>
     </div>
+    <a class="license__thumb" href="{{ root }}assets/img/certs/license.jpg" data-lightbox="license" data-caption="{{ t.license_title }} № НГМУ 4266">
+      <picture><source srcset="{{ root }}assets/img/certs/license-thumb.webp" type="image/webp"><img src="{{ root }}assets/img/certs/license-thumb.jpg" alt="{{ t.license_title }}" loading="lazy"></picture>
+      <span>{{ t.license_view }}</span>
+    </a>
   </div>
 </section>
 
@@ -319,6 +345,13 @@
 </footer>
 
 <a class="wa-float" href="{{ wa_link }}" target="_blank" rel="noopener" aria-label="{{ t.wa_float }}"><svg class="ic"><use href="#i-chat"/></svg></a>
+
+<dialog class="lightbox" id="lightbox" aria-label="{{ t.certs_title }}">
+  <button class="lightbox__close" type="button" data-lb="close" aria-label="{{ t.lb_close }}"><svg class="ic"><use href="#i-close"/></svg></button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb="prev" aria-label="{{ t.lb_prev }}"><svg class="ic ic--flip"><use href="#i-arrow"/></svg></button>
+  <figure class="lightbox__fig"><img alt=""><figcaption></figcaption></figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" data-lb="next" aria-label="{{ t.lb_next }}"><svg class="ic"><use href="#i-arrow"/></svg></button>
+</dialog>
 
 <script src="{{ root }}assets/main.js?v={{ version }}" defer></script>
 </body>

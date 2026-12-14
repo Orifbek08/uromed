@@ -228,6 +228,41 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .license h2 { font-family: var(--sans); font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
 .license p { margin: 0 0 6px; font-size: .95rem; max-width: 900px; }
 
+/* Certificates */
+.ic--flip { transform: scaleX(-1); }
+.certs { margin-top: 72px; }
+.certs__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+.certs__title { font-family: var(--serif); font-weight: 600; font-size: clamp(1.4rem, 1.1rem + .9vw, 1.8rem); margin-bottom: 6px; }
+.certs__head p { margin: 0; color: var(--muted); }
+.certs__nav { display: flex; gap: 10px; }
+.certs__btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.certs__btn:hover { border-color: var(--primary); color: var(--primary); }
+.certs__list { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; scrollbar-width: thin; }
+.certs__list li { flex: 0 0 clamp(220px, 23%, 280px); scroll-snap-align: start; min-width: 0; }
+.cert { display: block; text-decoration: none; color: inherit; }
+.cert__img { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px; transition: border-color .2s, box-shadow .2s; }
+.cert__img img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; box-shadow: 0 2px 8px rgba(16, 38, 31, .12); }
+.cert:hover .cert__img { border-color: #b8d2c7; box-shadow: var(--shadow); }
+.cert__cap { display: block; margin-top: 10px; font-size: .9rem; line-height: 1.4; color: var(--text); }
+
+.license__text { flex: 1; }
+.license__thumb { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--primary); font-weight: 600; font-size: .9rem; }
+.license__thumb img { width: 120px; height: auto; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 8px rgba(16, 38, 31, .1); }
+.license__thumb:hover span { text-decoration: underline; }
+
+.lightbox { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(9, 24, 19, .92); color: #fff; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox::backdrop { background: rgba(9, 24, 19, .6); }
+.lightbox__fig { margin: 0; max-width: min(1100px, 100% - 140px); max-height: calc(100% - 40px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.lightbox__fig img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; border-radius: 6px; background: #fff; }
+.lightbox__fig figcaption { font-size: .95rem; text-align: center; color: #dbe9e3; }
+.lightbox__close, .lightbox__nav { position: absolute; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.lightbox__close:hover, .lightbox__nav:hover { background: rgba(255, 255, 255, .26); }
+.lightbox__close { top: 16px; right: 16px; }
+.lightbox__nav--prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__nav--next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__nav[hidden] { display: none; }
+
 /* Footer */
 .footer { background: #0b2a21; color: #a9c2b8; padding: 40px 0 96px; font-size: .9rem; }
 .footer__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 36px; align-items: center; }
@@ -305,6 +340,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .prices__group, .form, .contacts, .hospital__card { padding: 24px 20px; }
   .prices li { flex-direction: column; gap: 2px; }
   .form__row { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .certs { margin-top: 48px; }
+  .certs__nav { display: none; }
+  .certs__list li { flex-basis: 72%; }
+  .license { flex-wrap: wrap; }
+  .license__text { flex: 1 1 220px; }
+  .license__thumb { flex-basis: 100%; flex-direction: row; justify-content: flex-start; gap: 14px; }
+  .license__thumb img { width: 96px; }
+  .lightbox__fig { max-width: calc(100% - 24px); }
+  .lightbox__nav { top: auto; bottom: 16px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
