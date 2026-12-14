@@ -83,10 +83,13 @@ def main():
             {"key": g, "rows": [{"key": k, "text": t["price_fmt"].format(p=fmt_price(v))} for k, v in items]}
             for g, items in c.PRICE_GROUPS
         ]
+        price_map = {k: v for _, items in c.PRICE_GROUPS for k, v in items}
+        laser_prices = [t["price_fmt"].format(p=fmt_price(price_map[k])) for _, k in c.LASER_ITEMS]
         html = tpl.render(
             t=t, c=c, lang=lang, langs=langs, html_lang=c.LANG_HTML[lang], og_locale=OG_LOCALE[lang],
             root=root, home=(root or "./") if lang == "ru" else "./", page_url=page_url, site_url=c.SITE_URL,
-            doctors=doctors, head=head, prices=prices, version=version,
+            doctors=doctors, head=head, team=[d for d in doctors if not d.get("head")], prices=prices,
+            laser_prices=laser_prices, version=version,
             wa_link="https://wa.me/" + c.WHATSAPP + "?text=" + quote(t["wa_hello"]),
             jsonld=jsonld(lang, t, page_url),
         )
