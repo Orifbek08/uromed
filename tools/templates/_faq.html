@@ -1,0 +1,10 @@
+{% if faq %}
+<section class="section section--tight{% if faq_flush %} section--flush{% endif %}" aria-labelledby="faq-h">
+  <div class="wrap narrow">
+    <h2 id="faq-h" class="h2 h2--sm">{{ t.faq_title }}</h2>
+    <div class="faq">
+      {% for q, a in faq %}<details{% if loop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

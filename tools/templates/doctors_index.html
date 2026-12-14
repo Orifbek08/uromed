@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_crumbs.html" %}
+<section class="page-hero page-hero--plain">
+  <div class="wrap">
+    <h1>{{ ix.h1 }}</h1>
+    <p class="lead">{{ ix.lead }}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="doctors doctors--3">
+      {% for d in doctors %}{% include "_doc_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% set book_soft = True %}
+{% include "_book.html" %}
+{% endblock %}

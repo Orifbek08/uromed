@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_crumbs.html" %}
+
+<section class="page-hero">
+  <div class="wrap svc-hero">
+    <div class="svc-hero__body">
+      <p class="eyebrow"><span class="service__icon service__icon--sm"><svg class="ic"><use href="#i-{{ s.icon }}"/></svg></span>{{ st.name }} · {{ t.city }}</p>
+      <h1>{{ st.h1 }}</h1>
+      <p class="lead">{{ st.lead }}</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#book">{{ t.cta_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--outline" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.cta_wa }}</a>
+      </div>
+    </div>
+    <aside class="price-card" aria-labelledby="price-h">
+      <h2 id="price-h">{{ t.svc_prices }}</h2>
+      <ul>{% for p in svc_prices %}<li><span>{{ p.name }}</span><strong>{{ p.text }}</strong></li>{% endfor %}</ul>
+      <p class="small">{{ t.prices_note }}</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap narrow prose">
+    {% for b in st.blocks %}
+    <h2>{{ b.h }}</h2>
+    {% for p in b.p or [] %}<p>{{ p }}</p>{% endfor %}
+    {% if b.ul %}{% if b.ul_title %}<p class="prose__ul-title">{{ b.ul_title }}</p>{% endif %}<ul class="checks">{% for x in b.ul %}<li><svg class="ic"><use href="#i-check"/></svg>{{ x }}</li>{% endfor %}</ul>{% endif %}
+    {% if b.note %}<p class="note note--warn"><strong>{{ t.note_label }}.</strong> {{ b.note }}</p>{% endif %}
+    {% if b.tip %}<p class="note">{{ b.tip }}</p>{% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section section--soft section--tight" aria-labelledby="sd-h">
+  <div class="wrap">
+    <div class="section__row">
+      <h2 id="sd-h" class="h2 h2--sm">{{ t.svc_doctors }}</h2>
+      <a class="link-arrow" href="{{ lhome }}vrachi/">{{ t.all_doctors }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="doctors">
+      {% for d in svc_doctors %}{% include "_doc_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_faq.html" %}
+
+<section class="section section--tight" aria-labelledby="os-h">
+  <div class="wrap">
+    <div class="section__row">
+      <h2 id="os-h" class="h2 h2--sm">{{ t.svc_other }}</h2>
+      <a class="link-arrow" href="{{ lhome }}uslugi/">{{ t.all_services }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="link-grid">
+      {% for o in other_services %}<li><a href="{{ o.url }}"><span class="service__icon service__icon--sm"><svg class="ic"><use href="#i-{{ o.icon }}"/></svg></span><span>{{ o.name }}</span><svg class="ic"><use href="#i-arrow"/></svg></a></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% set book_soft = True %}
+{% include "_book.html" %}
+{% endblock %}

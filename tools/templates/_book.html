@@ -1,0 +1,47 @@
+<section class="section{% if book_soft %} section--soft{% endif %}" id="book" aria-labelledby="book-h">
+  <div class="wrap book">
+    <form class="form" id="book-form" novalidate method="post" action="{{ root or '/' }}api/lead.php"
+      data-endpoint="{{ root }}api/lead.php" data-wa="{{ c.WHATSAPP }}" data-msg="{{ t.wa_msg }}" data-error="{{ t.f_error }}"
+      data-sending="{{ t.f_sending }}" data-doctor-label="{{ t.f_doctor }}" data-doctor="{{ form_doctor or '' }}" data-service="{{ form_service or '' }}">
+      <h2 id="book-h" class="h2">{{ form_title or t.book_title }}</h2>
+      <div class="form__fields">
+        <p class="form__lead">{{ t.book_text }}</p>
+        <div class="form__row">
+          <label><span>{{ t.f_name }}</span><input name="name" type="text" autocomplete="name" maxlength="80" required></label>
+          <label><span>{{ t.f_phone }}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+996" maxlength="24" required></label>
+        </div>
+        <label><span>{{ t.f_dir }}</span>
+          <select name="dir">{% for o in t.f_dirs %}<option{% if loop.index0 == (form_dir or 0) %} selected{% endif %}>{{ o }}</option>{% endfor %}</select>
+        </label>
+        <label><span>{{ t.f_comment }}</span><textarea name="comment" rows="3" maxlength="1000"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <p class="form__error" role="alert" hidden></p>
+        <button class="btn btn--primary btn--block form__submit" type="submit"><svg class="ic"><use href="#i-arrow"/></svg><span>{{ t.f_submit }}</span></button>
+        <p class="form__consent">{{ t.f_consent }}</p>
+        <a class="form__wa" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.f_or }}</a>
+      </div>
+      <div class="form__done" role="status" tabindex="-1" hidden>
+        <span class="form__done-ic"><svg class="ic"><use href="#i-check"/></svg></span>
+        <h3>{{ t.f_ok_title }}</h3>
+        <p>{{ t.f_ok_text }}</p>
+      </div>
+      <div class="form__fail" role="alert" hidden>
+        <p>{{ t.f_fail }}</p>
+        <a class="btn btn--primary btn--block" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.f_fail_btn }}</a>
+      </div>
+    </form>
+    <div class="contacts" id="contacts">
+      <h2 class="h2">{{ t.contacts_title }}</h2>
+      <dl>
+        <div><dt><svg class="ic"><use href="#i-pin"/></svg>{{ t.c_address }}</dt><dd>{{ t.c_address_v }}</dd></div>
+        <div><dt><svg class="ic"><use href="#i-clock"/></svg>{{ t.c_hours }}</dt><dd>{{ t.c_hours_v }}</dd></div>
+        <div><dt><svg class="ic"><use href="#i-chat"/></svg>WhatsApp</dt><dd><a href="{{ wa_link }}" target="_blank" rel="noopener">{{ c.PHONE_INTL }}</a></dd></div>
+        <div><dt><svg class="ic"><use href="#i-insta"/></svg>Instagram</dt><dd><a href="{{ c.INSTAGRAM }}" target="_blank" rel="noopener">{{ c.INSTAGRAM_HANDLE }}</a></dd></div>
+      </dl>
+      <div class="map">
+        <iframe title="{{ t.map_title }}" src="{{ c.MAP_EMBED }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="link-arrow" href="{{ c.MAP_LINK }}" target="_blank" rel="noopener">{{ t.c_map }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>

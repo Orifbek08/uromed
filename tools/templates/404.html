@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="page-hero page-hero--plain nf">
+  <div class="wrap">
+    <p class="nf__code">404</p>
+    <h1>{{ t.nf_title }}</h1>
+    <p class="lead">{{ t.nf_text }}</p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="/">{{ t.crumb_home }}</a>
+      <a class="btn btn--outline" href="/uslugi/">{{ t.crumb_services }}</a>
+      <a class="btn btn--outline" href="/vrachi/">{{ t.crumb_doctors }}</a>
+    </div>
+    <p class="nf__langs"><a href="/ky/" lang="ky">Кыргызча</a> · <a href="/uz/" lang="uz-Cyrl">Ўзбекча</a></p>
+  </div>
+</section>
+{% endblock %}

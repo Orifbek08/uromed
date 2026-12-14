@@ -1,4 +1,4 @@
-// УроМед: мобил меню ва WhatsApp орқали ёзилиш формаси.
+// УроМед: мобил меню, ёзилиш формаси (Bitrix24), сертификатлар.
 (function () {
   var burger = document.querySelector('.burger');
   var nav = document.getElementById('nav');
@@ -18,29 +18,88 @@
     });
   }
 
+  // Ёзилиш формаси: заявка Bitrix24 га (api/lead.php орқали) юборилади.
+  // Сервер жавоб бермаса — WhatsApp учун тайёр хабар таклиф қилинади.
   var form = document.getElementById('book-form');
   if (form) {
+    var openedAt = Date.now();
+    var utm = {};
+    try {
+      var q = new URLSearchParams(location.search);
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        if (q.get(k)) utm[k] = q.get(k).slice(0, 100);
+      });
+      if (Object.keys(utm).length) sessionStorage.setItem('uromed_utm', JSON.stringify(utm));
+      else utm = JSON.parse(sessionStorage.getItem('uromed_utm') || '{}');
+    } catch (err) { /* браузер хотираси ёпиқ бўлиши мумкин */ }
+
+    var fields = form.querySelector('.form__fields');
+    var done = form.querySelector('.form__done');
+    var fail = form.querySelector('.form__fail');
+    var errBox = form.querySelector('.form__error');
+    var btn = form.querySelector('.form__submit');
+    var btnLabel = btn.querySelector('span');
+    var btnText = btnLabel.textContent;
+
+    var waUrl = function (v) {
+      var msg = form.dataset.msg.replace('{name}', v.name).replace('{phone}', v.phone).replace('{dir}', v.dir);
+      if (v.doctor) msg += '\n' + form.dataset.doctorLabel + ': ' + v.doctor;
+      if (v.comment) msg += '\n' + v.comment;
+      return 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(msg);
+    };
+    var busy = function (on) {
+      btn.disabled = on;
+      btnLabel.textContent = on ? form.dataset.sending : btnText;
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = form.elements.name.value.trim();
-      var phone = form.elements.phone.value.trim();
-      var dir = form.elements.dir.value;
-      var comment = form.elements.comment.value.trim();
-      var err = form.querySelector('.form__error');
-      if (!name || phone.replace(/\D/g, '').length < 6) {
-        err.textContent = form.dataset.error;
-        err.hidden = false;
-        (name ? form.elements.phone : form.elements.name).focus();
+      var v = {
+        name: form.elements.name.value.trim(),
+        phone: form.elements.phone.value.trim(),
+        dir: form.elements.dir.value,
+        comment: form.elements.comment.value.trim(),
+        doctor: form.dataset.doctor || '',
+        service: form.dataset.service || ''
+      };
+      if (v.name.length < 2 || v.phone.replace(/\D/g, '').length < 9) {
+        errBox.textContent = form.dataset.error;
+        errBox.hidden = false;
+        (v.name.length < 2 ? form.elements.name : form.elements.phone).focus();
         return;
       }
-      err.hidden = true;
-      var msg = form.dataset.msg
-        .replace('{name}', name)
-        .replace('{phone}', phone)
-        .replace('{dir}', dir);
-      if (comment) msg += '\n' + comment;
-      var url = 'https://wa.me/' + form.dataset.wa + '?text=' + encodeURIComponent(msg);
-      window.open(url, '_blank', 'noopener');
+      errBox.hidden = true;
+      fail.hidden = true;
+      busy(true);
+
+      var payload = {
+        name: v.name, phone: v.phone, dir: v.dir, comment: v.comment, doctor: v.doctor, service: v.service,
+        lang: document.documentElement.lang, page: location.href.split('#')[0], title: document.title,
+        referrer: document.referrer, website: form.elements.website.value, elapsed: Date.now() - openedAt, utm: utm
+      };
+      var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+
+      fetch(form.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.ok; });
+      }).catch(function () { return false; }).then(function (ok) {
+        clearTimeout(timer);
+        busy(false);
+        if (ok) {
+          fields.hidden = true;
+          done.hidden = false;
+          done.focus();
+          if (window.dataLayer) window.dataLayer.push({ event: 'generate_lead', form: 'book' });
+        } else {
+          fail.querySelector('a').href = waUrl(v);
+          fail.hidden = false;
+        }
+      });
     });
   }
   // Сертификатлар: айлантириш тугмалари

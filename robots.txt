@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /api/
 
-Sitemap: https://uromed.kg/sitemap.xml
+Sitemap: https://uromed-kg.com/sitemap.xml

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_crumbs.html" %}
+
+<section class="page-hero">
+  <div class="wrap doc-hero">
+    <div class="doc-hero__photo">
+      <picture><source srcset="{{ root }}assets/img/doctors/{{ d.id }}.webp" type="image/webp"><img src="{{ root }}assets/img/doctors/{{ d.id }}.jpg" width="640" height="800" alt="{{ d.name }}" fetchpriority="high"></picture>
+    </div>
+    <div class="doc-hero__body">
+      <p class="eyebrow">{{ t.roles[d.id] }}</p>
+      <h1>{{ d.name }}</h1>
+      {% for p in dt.intro %}<p{% if loop.first %} class="lead"{% endif %}>{{ p }}</p>{% endfor %}
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#book">{{ t.doc_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn--outline" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.cta_wa }}</a>
+      </div>
+      {% if d.head %}
+      <ul class="trust trust--inline">
+        {% for a, b in t.trust %}<li><svg class="ic"><use href="#i-shield"/></svg><span><strong>{{ a }}</strong>{{ b }}</span></li>{% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft section--tight" aria-labelledby="cond-h">
+  <div class="wrap split">
+    <div>
+      <h2 id="cond-h" class="h2 h2--sm">{{ dt.cond_title or t.doc_cond }}</h2>
+      <ul class="chips">{% for x in dt.conditions %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2 class="h2 h2--sm">{{ t.doc_services }}</h2>
+      <ul class="link-list">
+        {% for s in doc_services %}<li><a href="{{ s.url }}"><span class="link-list__name">{{ s.name }}</span><span class="link-list__price">{{ s.price }}</span><svg class="ic"><use href="#i-arrow"/></svg></a></li>{% endfor %}
+        {% for it in dt_items %}<li><span class="link-list__plain"><span class="link-list__name">{{ it }}</span></span></li>{% endfor %}
+        {% if show_consult %}<li><span class="link-list__plain"><span class="link-list__name">{{ t.price_items.consult }}</span><span class="link-list__price">{{ consult_price }}</span></span></li>{% endif %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% if d.head %}
+<section class="section section--tight" aria-labelledby="edu-h">
+  <div class="wrap narrow">
+    <h2 id="edu-h" class="h2 h2--sm">{{ t.timeline_title }}</h2>
+    <ol class="timeline">
+      {% for y, text in t.timeline %}<li><span class="timeline__y">{{ y }}</span><span class="timeline__t">{{ text }}</span></li>{% endfor %}
+    </ol>
+  </div>
+{% include "_certs.html" %}
+</section>
+{% endif %}
+
+{% set faq_flush = d.head %}{% include "_faq.html" %}
+
+<section class="section section--soft section--tight" aria-labelledby="other-h">
+  <div class="wrap">
+    <div class="section__row">
+      <h2 id="other-h" class="h2 h2--sm">{{ t.doc_other }}</h2>
+      <a class="link-arrow" href="{{ lhome }}vrachi/">{{ t.all_doctors }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="doctors">
+      {% for d in other_doctors %}{% include "_doc_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "_book.html" %}
+{% endblock %}

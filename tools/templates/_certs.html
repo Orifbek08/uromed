@@ -1,0 +1,22 @@
+  <div class="wrap certs">
+    <div class="certs__head">
+      <div>
+        <h3 class="certs__title">{{ t.certs_title }}</h3>
+        <p>{{ t.certs_text }}</p>
+      </div>
+      <div class="certs__nav">
+        <button class="certs__btn" type="button" data-dir="-1" aria-label="{{ t.lb_prev }}"><svg class="ic ic--flip"><use href="#i-arrow"/></svg></button>
+        <button class="certs__btn" type="button" data-dir="1" aria-label="{{ t.lb_next }}"><svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </div>
+    <ul class="certs__list" id="certs-list">
+      {% for id, cap in c.CERTS %}
+      <li>
+        <a class="cert" href="{{ root }}assets/img/certs/{{ id }}.jpg" data-lightbox="certs" data-caption="{{ cap[lang] }}">
+          <span class="cert__img"><picture><source srcset="{{ root }}assets/img/certs/{{ id }}-thumb.webp" type="image/webp"><img src="{{ root }}assets/img/certs/{{ id }}-thumb.jpg" alt="{{ cap[lang] }}" loading="lazy"></picture></span>
+          <span class="cert__cap">{{ cap[lang] }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>

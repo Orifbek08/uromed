@@ -1,0 +1,12 @@
+<article class="doctor doctor--link">
+  <a href="{{ doc_url(d.id) }}">
+    <div class="doctor__photo">
+      <picture><source srcset="{{ root }}assets/img/doctors/{{ d.id }}.webp" type="image/webp"><img src="{{ root }}assets/img/doctors/{{ d.id }}.jpg" width="640" height="800" alt="{{ d.name }}" loading="lazy"></picture>
+      {% if d.head %}<span class="doctor__badge">{{ t.head_label }}</span>{% endif %}
+    </div>
+    <div class="doctor__body">
+      <h3>{{ d.name }}</h3>
+      <p>{{ t.roles[d.id] }}</p>
+    </div>
+  </a>
+</article>

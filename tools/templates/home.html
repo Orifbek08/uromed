@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div class="wrap">
+    <div class="hero__media">
+      <picture><source srcset="{{ root }}assets/img/hero-wide.webp" type="image/webp"><img src="{{ root }}assets/img/hero-wide.jpg" width="1344" height="756" alt="{{ head.name }}" fetchpriority="high"></picture>
+      <div class="hero__content">
+        <p class="pill"><span class="pill__dot"></span>{{ t.hero_label }}</p>
+        <h1>{{ t.hero_title }}</h1>
+        <p class="hero__lead">{{ t.hero_text }}</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#book">{{ t.cta_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--outline" href="{{ wa_link }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg>{{ t.cta_wa }}</a>
+        </div>
+      </div>
+      <div class="hero__card">
+        <svg class="hero__pulse" viewBox="0 0 120 24" aria-hidden="true"><path d="M0 14h38l4 6 7-18 6 15 4-6 3 3h58"/></svg>
+        <strong>{{ head.name }}</strong>
+        <span>{{ t.hero_badge_text }}</span>
+      </div>
+    </div>
+    <ul class="trust">
+      {% for a, b in t.trust %}<li><svg class="ic"><use href="#i-shield"/></svg><span><strong>{{ a }}</strong>{{ b }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="stats-band" aria-label="УроМед">
+  <div class="wrap">
+    <ul class="stats">
+      {% for n, label in t.stats %}<li><strong>{{ n }}</strong><span>{{ label }}</span></li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="services" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="services-h" class="h2">{{ t.services_title }}</h2>
+      <p>{{ t.services_text }}</p>
+    </div>
+    <div class="services">
+      {% for title, items in t.services %}
+      <article class="service{% if home_links[loop.index0] %} service--link{% endif %}">
+        <span class="service__icon"><svg class="ic"><use href="#i-{{ c.SERVICE_ICONS[loop.index0] }}"/></svg></span>
+        <h3>{% set sl = home_links[loop.index0] %}{% if sl %}<a href="{{ svc_url(sl) }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h3>
+        <ul>{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul>
+        {% if sl %}<a class="service__more" href="{{ svc_url(sl) }}">{{ t.svc_more }}<svg class="ic"><use href="#i-arrow"/></svg></a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="laser" aria-labelledby="laser-h">
+  <div class="wrap laser__in">
+    <div class="laser__intro">
+      <p class="eyebrow eyebrow--light">{{ t.laser_eyebrow }}</p>
+      <h2 id="laser-h" class="h2">{{ t.laser_title }}</h2>
+      <p>{{ t.laser_text }}</p>
+      <p class="laser__note">{{ t.laser_note }}</p>
+      <a class="btn btn--light" href="#book">{{ t.cta_book }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ol class="laser__list">
+      {% for title, text in t.laser %}
+      <li>
+        <span class="laser__abbr">{{ c.LASER_ITEMS[loop.index0][0] }}</span>
+        <div class="laser__body">
+          <h3><a href="{{ svc_url(laser_links[loop.index0]) }}">{{ title }}</a></h3>
+          <p>{{ text }}</p>
+        </div>
+        <span class="laser__price">{{ laser_prices[loop.index0] }}</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--soft" aria-labelledby="diseases-h">
+  <div class="wrap diseases">
+    <div>
+      <h2 id="diseases-h" class="h2">{{ t.diseases_title }}</h2>
+      <p class="diseases__text">{{ t.diseases_text }}</p>
+      <a class="btn btn--primary" href="#book">{{ t.diseases_cta }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="chips">
+      {% for d in t.diseases %}<li>{{ d }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="about" aria-labelledby="about-h">
+  <div class="wrap head-doc">
+    <div class="head-doc__photo">
+      <picture><source srcset="{{ root }}assets/img/doctors/{{ head.id }}.webp" type="image/webp"><img src="{{ root }}assets/img/doctors/{{ head.id }}.jpg" width="640" height="800" alt="{{ head.name }}" loading="lazy"></picture>
+    </div>
+    <div class="head-doc__body">
+      <p class="eyebrow">{{ t.head_title }}</p>
+      <h2 id="about-h" class="h2">{{ head.name }}</h2>
+      <p class="head-doc__role">{{ t.head_role }}</p>
+      {% for p in t.head_p %}<p>{{ p }}</p>{% endfor %}
+      <a class="link-arrow" href="{{ doc_url(head.id) }}">{{ t.doc_more }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <h3 class="timeline__title">{{ t.timeline_title }}</h3>
+      <ol class="timeline">
+        {% for y, text in t.timeline %}<li><span class="timeline__y">{{ y }}</span><span class="timeline__t">{{ text }}</span></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+{% include "_certs.html" %}
+</section>
+
+<section class="section section--soft" id="doctors" aria-labelledby="doctors-h">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="doctors-h" class="h2">{{ t.team_title }}</h2>
+      <p>{{ t.team_text }}</p>
+    </div>
+    <div class="doctors">
+      {% for d in team %}{% include "_doc_card.html" %}{% endfor %}
+    </div>
+    <p class="section__more"><a class="link-arrow" href="{{ lhome }}vrachi/">{{ t.all_doctors }}<svg class="ic"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<section class="section" id="prices" aria-labelledby="prices-h">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 id="prices-h" class="h2">{{ t.prices_title }}</h2>
+      <p>{{ t.prices_note }}</p>
+    </div>
+    <div class="prices">
+      {% for g in prices %}
+      <div class="prices__group">
+        <h3>{{ t.price_groups[g.key] }}</h3>
+        <ul>
+          {% for it in g.rows %}<li><span class="prices__name">{{ t.price_items[it.key] }}</span><span class="prices__val">{{ it.text }}</span></li>{% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft" id="hospital" aria-labelledby="hospital-h">
+  <div class="wrap hospital">
+    <div class="hospital__card">
+      <span class="service__icon"><svg class="ic"><use href="#i-bed"/></svg></span>
+      <h2 id="hospital-h" class="h2">{{ t.hospital_title }}</h2>
+      <p>{{ t.hospital_text }}</p>
+      <ul class="checks">{% for it in t.hospital_items %}<li><svg class="ic"><use href="#i-check"/></svg>{{ it }}</li>{% endfor %}</ul>
+      <p class="small">{{ t.hospital_note }}</p>
+    </div>
+    <div class="steps">
+      <h2 class="h2">{{ t.steps_title }}</h2>
+      <ol>
+        {% for title, text in t.steps %}<li><span class="steps__n">{{ loop.index }}</span><div><h3>{{ title }}</h3><p>{{ text }}</p></div></li>{% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" aria-labelledby="reviews-h">
+  <div class="wrap reviews__in">
+    <div>
+      <h2 id="reviews-h" class="h2">{{ t.reviews_title }}</h2>
+      <p>{{ t.reviews_text }}</p>
+    </div>
+    <a class="btn btn--light" href="{{ c.INSTAGRAM }}" target="_blank" rel="noopener"><svg class="ic"><use href="#i-insta"/></svg>{{ t.reviews_btn }}</a>
+  </div>
+</section>
+
+{% include "_book.html" %}
+
+<section class="license-band" aria-labelledby="license-h">
+  <div class="wrap license">
+    <svg class="ic"><use href="#i-shield"/></svg>
+    <div class="license__text">
+      <h2 id="license-h">{{ t.license_title }}</h2>
+      <p>{{ t.license_text }}</p>
+      <p class="small">{{ t.license_dirs }}</p>
+    </div>
+    <a class="license__thumb" href="{{ root }}assets/img/certs/license.jpg" data-lightbox="license" data-caption="{{ t.license_title }} № НГМУ 4266">
+      <picture><source srcset="{{ root }}assets/img/certs/license-thumb.webp" type="image/webp"><img src="{{ root }}assets/img/certs/license-thumb.jpg" alt="{{ t.license_title }}" loading="lazy"></picture>
+      <span>{{ t.license_view }}</span>
+    </a>
+  </div>
+</section>
+
+{% endblock %}

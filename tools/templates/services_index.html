@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block main %}
+{% include "_crumbs.html" %}
+<section class="page-hero page-hero--plain">
+  <div class="wrap">
+    <h1>{{ ix.h1 }}</h1>
+    <p class="lead">{{ ix.lead }}</p>
+  </div>
+</section>
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="svc-cards">
+      {% for o in services_list %}
+      <article class="svc-card">
+        <span class="service__icon"><svg class="ic"><use href="#i-{{ o.icon }}"/></svg></span>
+        <h2><a href="{{ o.url }}">{{ o.name }}</a></h2>
+        <p>{{ o.card }}</p>
+        <p class="svc-card__price">{{ o.price }}</p>
+        <a class="service__more" href="{{ o.url }}" aria-hidden="true" tabindex="-1">{{ t.svc_more }}<svg class="ic"><use href="#i-arrow"/></svg></a>
+      </article>
+      {% endfor %}
+    </div>
+    <h2 class="h2 h2--sm svc-other__title">{{ ix.other_title }}</h2>
+    <div class="svc-cards svc-cards--2">
+      {% for title, text, docs in ix.other %}
+      <article class="svc-card">
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+        <p class="svc-card__docs">{% for id in docs %}<a href="{{ doc_url(id) }}">{{ doc_name(id) }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% set book_soft = True %}
+{% include "_book.html" %}
+{% endblock %}
