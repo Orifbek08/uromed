@@ -12,10 +12,14 @@ WHATSAPP_DISPLAY = "0506 733 506"
 PHONE_INTL = "+996 506 733 506"
 INSTAGRAM = "https://www.instagram.com/uromed_clinic.kg/"
 INSTAGRAM_HANDLE = "@uromed_clinic.kg"
-MAP_LINK = "https://maps.app.goo.gl/ySwsDkXxuMMzhgEP9"
-MAP_EMBED = ("https://maps.google.com/maps?q=%D0%9A%D1%8B%D0%B7%D1%8B%D0%BB-%D0%9A%D1%8B%D1%8F"
-             "%2C+%D1%83%D0%BB.+%D0%9C%D0%B0%D1%8F%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE+9"
-             "&z=16&output=embed")
+# Google Maps'даги «Мед.центр Уромед» карточкаси (мижоз юборган локация, 15.12.2026)
+GEO = (40.2583841, 72.1376242)
+MAP_LINK = "https://maps.google.com/?cid=15780689641607977707"
+# Google Maps → Поделиться → Встраивание карт; {hl} — карта тили (ru / ky / uz)
+MAP_EMBED_TPL = ("https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3044.7816309947425!2d72.13762419999999"
+                 "!3d40.2583841!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38bc73d7142823ab%3A0xdb00459e8ebadaeb"
+                 "!2z0JzQtdC0LtGG0LXQvdGC0YAg0KPRgNC-0LzQtdC0!5e0!3m2!1s{hl}!2skg!4v1797323495990!5m2!1s{hl}!2skg")
+MAP_EMBED = MAP_EMBED_TPL.format(hl="ru")
 LICENSE_NO = "НГМУ 4266"
 YEAR = 2026
 

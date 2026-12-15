@@ -117,6 +117,7 @@ def clinic_node(full=False, lang="ru"):
                            {"@type": "AdministrativeArea", "name": "Баткенская область"}],
             "sameAs": [c.INSTAGRAM],
             "hasMap": c.MAP_LINK,
+            "geo": {"@type": "GeoCoordinates", "latitude": c.GEO[0], "longitude": c.GEO[1]},
             "employee": [{"@id": SITE + page_path("doc:" + d["id"], "ru") + "#person"} for d in DOCTORS],
             "availableService": [
                 {"@type": "MedicalProcedure", "name": s[lang]["name"], "url": SITE + page_path("svc:" + s["slug"], lang)}

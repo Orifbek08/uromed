@@ -39,7 +39,7 @@
         <div><dt><svg class="ic"><use href="#i-insta"/></svg>Instagram</dt><dd><a href="{{ c.INSTAGRAM }}" target="_blank" rel="noopener">{{ c.INSTAGRAM_HANDLE }}</a></dd></div>
       </dl>
       <div class="map">
-        <iframe title="{{ t.map_title }}" src="{{ c.MAP_EMBED }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe title="{{ t.map_title }}" src="{{ c.MAP_EMBED_TPL.format(hl=lang) }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
       <a class="link-arrow" href="{{ c.MAP_LINK }}" target="_blank" rel="noopener">{{ t.c_map }}<svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
