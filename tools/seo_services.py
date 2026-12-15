@@ -13,7 +13,7 @@ SERVICES = [
         "icon": "laser",
         "prices": ["consult", "uzi_kidney", "tulut", "kidney_stone"],
         "from": "tulut",
-        "doctors": ["orozaliev", "mamatov"],
+        "doctors": ["orozaliev", "mamatov", "zhumabaev"],
         "dir": 1,
         "ru": {
             "name": "Лазерное дробление камней",
@@ -114,7 +114,7 @@ SERVICES = [
         "icon": "laser",
         "prices": ["consult", "uzi_kidney", "tur", "holep"],
         "from": "tur",
-        "doctors": ["orozaliev", "mamatov"],
+        "doctors": ["orozaliev", "mamatov", "zhumabaev"],
         "dir": 1,
         "ru": {
             "name": "Лечение аденомы простаты",
@@ -209,7 +209,7 @@ SERVICES = [
         "icon": "kidney",
         "prices": ["consult", "uzi_kidney", "cystoscopy", "cyst"],
         "from": "consult",
-        "doctors": ["orozaliev", "mamatov"],
+        "doctors": ["orozaliev", "mamatov", "zhumabaev"],
         "dir": 0,
         "ru": {
             "name": "Консультация уролога",

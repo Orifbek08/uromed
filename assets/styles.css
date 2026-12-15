@@ -162,7 +162,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .timeline__y { font-weight: 600; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
 
 /* Doctors */
-.doctors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.doctors { --cols: 4; --gap: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--gap); }
+.doctors > * { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols)); min-width: 0; }
 .doctor { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
 .doctor__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; background: #e9efed; }
 .doctor__body { padding: 16px 18px 20px; }
@@ -300,7 +301,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .doctor--link:hover { border-color: #b8d2c7; box-shadow: var(--shadow); }
 .doctor--link:hover h3 { color: var(--primary); }
 .doctor__photo { position: relative; }
-.doctors--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.doctors--3 { --cols: 3; --gap: 28px; }
 .doctor__badge { position: absolute; left: 12px; top: 12px; background: var(--primary); color: #fff; font-size: .78rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; }
 
 .crumbs { padding: 18px 0 0; font-size: .87rem; color: var(--muted); }
@@ -425,7 +426,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .burger { display: inline-flex; }
   .header__cta { margin-left: auto; }
   .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .doctors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .doctors { --cols: 3; }
   .laser__in, .head-doc { gap: 40px; }
   .doc-hero, .split, .svc-hero { gap: 36px; }
   .svc-cards, .link-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -469,8 +470,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .header__cta { display: none; }
   .burger { margin-left: auto; }
   .hero__cta .btn { width: 100%; }
-  .services, .doctors { grid-template-columns: minmax(0, 1fr); }
-  .doctors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .doctors { --cols: 2; --gap: 12px; }
   .doctor__body { padding: 12px 12px 14px; }
   .doctor h3 { font-size: .95rem; }
   .doctor p { font-size: .84rem; }

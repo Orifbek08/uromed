@@ -115,7 +115,7 @@
       <h2 id="doctors-h" class="h2">{{ t.team_title }}</h2>
       <p>{{ t.team_text }}</p>
     </div>
-    <div class="doctors">
+    <div class="doctors doctors--3">
       {% for d in team %}{% include "_doc_card.html" %}{% endfor %}
     </div>
     <p class="section__more"><a class="link-arrow" href="{{ lhome }}vrachi/">{{ t.all_doctors }}<svg class="ic"><use href="#i-arrow"/></svg></a></p>
