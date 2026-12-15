@@ -4,7 +4,7 @@
 [build]
   # Саҳифалар тайёр HTML (tools/build.py ясайди). Интернетга фақат сайт файллари чиқади:
   # tools/, README ва бошқа ички файллар dist/ га кўчирилмайди.
-  command = "rm -rf dist && mkdir dist && cp -r index.html 404.html favicon.ico robots.txt sitemap.xml ky uz vrachi uslugi assets dist/"
+  command = "rm -rf dist && mkdir dist && cp -r index.html 404.html favicon.ico robots.txt sitemap.xml google*.html ky uz vrachi uslugi assets dist/"
   publish = "dist"
 
 [functions]

@@ -56,7 +56,7 @@ tools/build.py                 — барча саҳифаларни ясайд�
    - `A`, хост `@`, қиймат `75.2.60.5`
    - `CNAME`, хост `www`, қиймат `uromed12.netlify.app`
 3. DNS тарқалгач (бир неча дақиқадан 24 соатгача) Netlify SSL сертификатни ўзи беради, www → асосий доменга ўзи йўналтиради.
-4. Google Search Console: `uromed-kg.com` ни қўшинг, тасдиқлаш кодини `tools/templates/base.html` даги `google-site-verification` изоҳига қўйиб, саҳифаларни қайта ясанг; `https://uromed-kg.com/sitemap.xml` ни юборинг.
+4. Google Search Console: `https://uromed-kg.com/` HTML-файл билан тасдиқланган — `google68cc10e6c752c698.html` (илдизда). Бу файлни ўчирманг, акс ҳолда тасдиқ бекор бўлади. Sitemap: `https://uromed-kg.com/sitemap.xml`.
 
 ## SEO
 
